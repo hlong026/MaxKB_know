@@ -76,6 +76,15 @@ export default {
       label: '上传的每个文档最大(MB)',
       placeholder: '建议根据服务器配置调整，否则可能会造成服务宕机',
     },
+    visibility: {
+      label: '可见性设置',
+    },
+    scope: {
+      label: '公开知识库',
+      tooltip: '开启后，工作空间内所有成员都可以查看此知识库',
+      shared: '公开',
+      private: '私有',
+    },
     appTemplate: {
       blank: {
         title: '空白创建',

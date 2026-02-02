@@ -26,4 +26,11 @@ urlpatterns = [
     path("user_manage/<str:user_id>", views.UserManage.Operate.as_view(), name="user_manage_operate"),
     path("user_manage/<str:user_id>/re_password", views.UserManage.RePassword.as_view(), name="user_manage_re_password"),
     path("user_manage/<int:current_page>/<int:page_size>", views.UserManage.Page.as_view(), name="user_manage_page"),
+    # 企业版 API 空实现（社区版兼容）
+    path('auth/types', views.AuthTypesView.as_view(), name='auth_types'),
+    path('qr_type', views.QrTypeView.as_view(), name='qr_type'),
+    path('qr_type/source', views.QrTypeSourceView.as_view(), name='qr_type_source'),
+    path('login/auth/setting', views.LoginAuthSettingView.as_view(), name='login_auth_setting'),
+    path('workspace/current_user', views.WorkspaceCurrentUserView.as_view(), name='workspace_current_user'),
+    path('role_list/current_user', views.RoleListCurrentUserView.as_view(), name='role_list_current_user'),
 ]

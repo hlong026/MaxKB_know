@@ -85,6 +85,7 @@ class KnowledgeEditRequest(serializers.Serializer):
     )
     file_size_limit = serializers.IntegerField(required=False, label=_('file size limit'))
     file_count_limit = serializers.IntegerField(required=False, label=_('file count limit'))
+    scope = serializers.ChoiceField(required=False, label=_('scope'), choices=KnowledgeScope.choices)
 
     @staticmethod
     def get_knowledge_meta_valid_map():
@@ -393,6 +394,8 @@ class KnowledgeSerializer(serializers.Serializer):
                 knowledge.file_size_limit = instance.get('file_size_limit')
             if 'file_count_limit' in instance:
                 knowledge.file_count_limit = instance.get('file_count_limit')
+            if 'scope' in instance:
+                knowledge.scope = instance.get('scope')
             knowledge.save()
             update_resource_mapping_by_knowledge(str(knowledge.id))
             if select_one:

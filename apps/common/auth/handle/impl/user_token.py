@@ -208,8 +208,11 @@ def get_permission_list(user,
                 workspace_user_resource_permission_list,
                 role_permission_mapping_dict,
                 workspace_user_role_mapping_dict)
+            # 系统权限 - 根据用户角色获取对应的权限
+            system_permission_list = [rpm.permission_id for rpm in role_permission_mapping_list 
+                                      if rpm.role_id == user.role]
             # 合并权限
-            permission_list = workspace_resource_permission_list
+            permission_list = system_permission_list + workspace_resource_permission_list
             permission_list = list(set(permission_list))
             cache.set(key, permission_list, version=version)
     return permission_list

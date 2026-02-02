@@ -73,6 +73,15 @@ export default {
       label: 'Maximum size of each document(MB)',
       placeholder: 'Suggest based on server configuration, otherwise may cause service shutdown',
     },
+    visibility: {
+      label: 'Visibility Settings',
+    },
+    scope: {
+      label: 'Public Knowledge',
+      tooltip: 'When enabled, all members in the workspace can view this knowledge',
+      shared: 'Public',
+      private: 'Private',
+    },
     appTemplate: {
       blank: {
         title: 'Blank Creation',

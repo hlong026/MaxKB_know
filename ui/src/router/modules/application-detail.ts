@@ -109,6 +109,7 @@ const ApplicationDetailRouter = {
       path: 'access',
       name: 'AppAccess',
       meta: {
+        hidden: true, // 隐藏接入第三方菜单
         icon: 'app-access',
         iconActive: 'app-access-active',
         title: 'views.application.applicationAccess.title',

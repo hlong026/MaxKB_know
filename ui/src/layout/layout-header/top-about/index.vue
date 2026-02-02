@@ -9,6 +9,7 @@
       <AppIcon iconName="app-pricing" class="mr-8"></AppIcon>
       {{ $t('common.upgrade') }}
     </el-button>
+    <!-- 触发器按钮已隐藏
     <el-tooltip effect="dark" :content="$t('views.trigger.title')" placement="top">
       <el-button
         text
@@ -22,6 +23,7 @@
         ></AppIcon>
       </el-button>
     </el-tooltip>
+    -->
     <el-tooltip
       effect="dark"
       :content="$t('layout.github')"

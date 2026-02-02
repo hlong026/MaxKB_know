@@ -72,6 +72,8 @@
                     <AppIcon iconName="app-create-chat" class="mr-4"></AppIcon>
                     {{ $t('views.application.operation.toChat') }}
                   </el-button>
+                  <!-- 嵌入第三方按钮已隐藏 -->
+                  <!--
                   <el-button
                     :disabled="!accessToken?.is_active"
                     @click="openDialog"
@@ -80,6 +82,7 @@
                     <AppIcon iconName="app-export" class="mr-4"></AppIcon>
                     {{ $t('views.applicationOverview.appInfo.embedInWebsite') }}
                   </el-button>
+                  -->
                   <!-- 访问限制 -->
                   <el-button @click="openLimitDialog" v-if="permissionPrecise.overview_access(id)">
                     <AppIcon iconName="app-lock" class="mr-4"></AppIcon>

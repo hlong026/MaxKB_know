@@ -66,6 +66,15 @@ export default {
       label: '上傳的每個文件最大(MB)',
       placeholder: '建议根据服务器配置调整，否則會造成服務宕机',
     },
+    visibility: {
+      label: '可見性設定',
+    },
+    scope: {
+      label: '公開知識庫',
+      tooltip: '開啟後，工作空間內所有成員都可以查看此知識庫',
+      shared: '公開',
+      private: '私有',
+    },
     appTemplate: {
       blank: {
         title: '空白創建',

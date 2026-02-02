@@ -7,8 +7,6 @@ import {useLocalStorage} from '@vueuse/core'
 
 import {localeConfigKey, getBrowserLang} from '@/locales/index'
 import useThemeStore from './theme'
-import {defaultPlatformSetting} from '@/utils/theme'
-import useLoginStore from './login'
 
 export interface userStateTypes {
   userInfo: User | null
@@ -45,27 +43,15 @@ const useUserStore = defineStore('user', {
 
     getPermissions() {
       if (this.userInfo) {
-        if (this.isEE()) {
-          return [...this.userInfo?.permissions, 'X-PACK-EE']
-        } else if (this.isPE()) {
-          return [...this.userInfo?.permissions, 'X-PACK-PE']
-        }
-        return this.userInfo?.permissions
+        // 移除版本限制，始终返回 EE 权限
+        return [...this.userInfo?.permissions, 'X-PACK-EE']
       } else {
         return []
       }
     },
     getEdition() {
-      if (this.userInfo) {
-        if (this.isEE()) {
-          return 'X-PACK-EE'
-        } else if (this.isPE()) {
-          return 'X-PACK-PE'
-        } else {
-          return 'X-PACK-CE'
-        }
-      }
-      return 'X-PACK-CE'
+      // 移除版本限制，始终返回 EE 版本
+      return 'X-PACK-EE'
     },
     getRole() {
       if (this.userInfo) {
@@ -79,22 +65,22 @@ const useUserStore = defineStore('user', {
       return this.userInfo?.role.includes('ADMIN')
     },
     showXpack() {
-      return this.edition != 'CE'
+      return true // 移除版本限制，始终显示企业功能
     },
     isEnterprise() {
-      return this.edition != 'CE' && !this.license_is_valid
+      return false // 移除版本限制，不显示企业版提示
     },
     isExpire() {
-      return this.edition != 'CE' && !this.license_is_valid
+      return false // 移除版本限制，不显示过期提示
     },
     isCE() {
-      return this.edition == 'CE'
+      return false // 移除版本限制，开放全功能
     },
     isPE() {
-      return this.edition == 'PE' && this.license_is_valid
+      return true // 移除版本限制，开放全功能
     },
     isEE() {
-      return this.edition == 'EE' && this.license_is_valid
+      return true // 移除版本限制，开放全功能
     },
     getHasPermissionWorkspaceManage() {
       const workspaceManagePermissions = this.userInfo?.role
@@ -139,19 +125,13 @@ const useUserStore = defineStore('user', {
         UserApi.getProfile()
           .then(async (ok) => {
             // this.version = ok.data?.version || '-'
-            this.license_is_valid = ok.data.license_is_valid
-            this.edition = ok.data.edition
+            this.license_is_valid = true // 移除版本限制
+            this.edition = 'EE' // 移除版本限制，设为 EE
             this.version = ok.data.version
             this.rasKey = ok.data.ras
             const theme = useThemeStore()
-            if (this.isEE() || this.isPE()) {
-              await theme.theme()
-            } else {
-              theme.setTheme()
-              theme.themeInfo = {
-                ...defaultPlatformSetting,
-              }
-            }
+            // 移除版本限制，始终加载主题
+            await theme.theme()
             resolve(ok)
           })
           .catch((error) => {

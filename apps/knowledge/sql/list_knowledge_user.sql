@@ -22,9 +22,12 @@ FROM (SELECT "temp_knowledge".id::text, "temp_knowledge".name,
              "document_temp".document_count
       FROM (SELECT knowledge.*
             FROM knowledge knowledge ${knowledge_custom_sql}
-            AND id::text in (select target
+            AND (
+                id::text in (select target
                    from workspace_user_resource_permission ${workspace_user_resource_permission_query_set}
-                and 'VIEW' = any (permission_list))) temp_knowledge
+                   and 'VIEW' = any (permission_list))
+                OR knowledge.scope = 'SHARED'
+            )) temp_knowledge
                LEFT JOIN (SELECT "count"("id") AS document_count, "sum"("char_length") "char_length", knowledge_id
                           FROM "document"
                           GROUP BY knowledge_id) "document_temp" ON temp_knowledge."id" = "document_temp".knowledge_id

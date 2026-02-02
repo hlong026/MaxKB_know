@@ -1,0 +1,40 @@
+# 阶段1: 构建前端
+FROM node:20-alpine AS web-build
+WORKDIR /build
+COPY ui ui
+RUN cd ui && \
+    rm -rf node_modules .vite dist && \
+    npm cache clean --force && \
+    npm install --prefer-offline --no-audit && \
+    npm run build-only && \
+    npm run build-only-chat
+
+# 阶段2: 基于官方镜像添加修改
+FROM 1panel/maxkb:latest
+
+# 复制修改后的后端文件
+COPY apps/system_manage/serializers/valid_serializers.py /opt/maxkb-app/apps/system_manage/serializers/valid_serializers.py
+COPY apps/system_manage/views/display_setting.py /opt/maxkb-app/apps/system_manage/views/display_setting.py
+COPY apps/system_manage/views/operate_log.py /opt/maxkb-app/apps/system_manage/views/operate_log.py
+COPY apps/system_manage/views/log_management.py /opt/maxkb-app/apps/system_manage/views/log_management.py
+COPY apps/system_manage/views/workspace.py /opt/maxkb-app/apps/system_manage/views/workspace.py
+COPY apps/system_manage/views/role.py /opt/maxkb-app/apps/system_manage/views/role.py
+COPY apps/system_manage/views/__init__.py /opt/maxkb-app/apps/system_manage/views/__init__.py
+COPY apps/system_manage/urls.py /opt/maxkb-app/apps/system_manage/urls.py
+COPY apps/system_manage/models/system_setting.py /opt/maxkb-app/apps/system_manage/models/system_setting.py
+COPY apps/system_manage/models/workspace.py /opt/maxkb-app/apps/system_manage/models/workspace.py
+COPY apps/system_manage/models/role.py /opt/maxkb-app/apps/system_manage/models/role.py
+COPY apps/system_manage/models/__init__.py /opt/maxkb-app/apps/system_manage/models/__init__.py
+COPY apps/system_manage/migrations/0006_add_display_setting_type.py /opt/maxkb-app/apps/system_manage/migrations/0006_add_display_setting_type.py
+COPY apps/system_manage/migrations/0007_workspace.py /opt/maxkb-app/apps/system_manage/migrations/0007_workspace.py
+COPY apps/system_manage/migrations/0008_role.py /opt/maxkb-app/apps/system_manage/migrations/0008_role.py
+COPY apps/common/auth/handle/impl/user_token.py /opt/maxkb-app/apps/common/auth/handle/impl/user_token.py
+
+# 复制企业版 API 空实现
+COPY apps/users/views/enterprise_stub.py /opt/maxkb-app/apps/users/views/enterprise_stub.py
+COPY apps/users/views/__init__.py /opt/maxkb-app/apps/users/views/__init__.py
+COPY apps/users/urls.py /opt/maxkb-app/apps/users/urls.py
+
+# 复制重新编译的前端文件
+COPY --from=web-build /build/ui/dist/admin /opt/maxkb-app/ui/dist/admin
+COPY --from=web-build /build/ui/dist/chat /opt/maxkb-app/ui/dist/chat

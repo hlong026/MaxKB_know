@@ -189,6 +189,31 @@
                   />
                 </el-form-item>
               </div>
+
+              <h4 class="title-decoration-1 mb-16">
+                {{ $t('views.knowledge.form.visibility.label') }}
+              </h4>
+              <el-form-item>
+                <template #label>
+                  <div class="flex align-center">
+                    <span class="mr-4">{{ $t('views.knowledge.form.scope.label') }}</span>
+                    <el-tooltip
+                      effect="dark"
+                      :content="$t('views.knowledge.form.scope.tooltip')"
+                      placement="right"
+                    >
+                      <AppIcon iconName="app-warning" class="app-warning-icon"></AppIcon>
+                    </el-tooltip>
+                  </div>
+                </template>
+                <el-switch
+                  v-model="form.scope"
+                  active-value="SHARED"
+                  inactive-value="WORKSPACE"
+                  :active-text="$t('views.knowledge.form.scope.shared')"
+                  :inactive-text="$t('views.knowledge.form.scope.private')"
+                />
+              </el-form-item>
             </el-form>
             <div class="text-right">
               <el-button
@@ -252,6 +277,7 @@ const form = ref<any>({
   folder_token: '',
   file_count_limit: 50,
   file_size_limit: 100,
+  scope: 'WORKSPACE',
 })
 
 const rules = reactive({
@@ -295,11 +321,13 @@ async function submit() {
                 meta: form.value,
                 file_count_limit: form.value.file_count_limit,
                 file_size_limit: form.value.file_size_limit,
+                scope: form.value.scope,
                 ...BaseFormRef.value.form,
               }
             : {
                 file_count_limit: form.value.file_count_limit,
                 file_size_limit: form.value.file_size_limit,
+                scope: form.value.scope,
                 ...BaseFormRef.value.form,
               }
 
@@ -357,12 +385,13 @@ function getDetail() {
     .then((res: any) => {
       detail.value = res.data
       cloneModelId.value = res.data?.embedding_model_id
+      form.value.scope = res.data?.scope || 'WORKSPACE'
       if (detail.value?.type === 0) {
         form.value.file_count_limit = res.data.file_count_limit
         form.value.file_size_limit = res.data.file_size_limit
       }
       if (detail.value?.type === 1 || detail.value?.type === 2) {
-        form.value = res.data.meta
+        form.value = { ...res.data.meta, scope: res.data?.scope || 'WORKSPACE' }
       }
     })
 }
